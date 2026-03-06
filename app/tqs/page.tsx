@@ -24,7 +24,7 @@ export default async function TqsPage({ searchParams }: TqsPageProps) {
 
   const params = await searchParams;
   const status = isTqStatus(params.status) ? params.status : undefined;
-  const items = listTqsForUser(profile, {
+  const items = await listTqsForUser(profile, {
     status,
     contractId: params.contractId,
     search: params.search,
@@ -34,8 +34,8 @@ export default async function TqsPage({ searchParams }: TqsPageProps) {
     <AppShell user={profile}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">Technical Queries</h1>
-          <p className="text-sm text-zinc-600">Contract-scoped TQ tracking with audit visibility.</p>
+          <h1 className="text-2xl font-semibold text-zinc-900">Technical Queries</h1>
+          <p className="text-sm text-zinc-700">Contract-scoped TQ tracking with audit visibility.</p>
         </div>
         <Link href="/tqs/new" className="rounded-md bg-zinc-900 px-4 py-2 text-sm text-white">
           New TQ
@@ -45,10 +45,10 @@ export default async function TqsPage({ searchParams }: TqsPageProps) {
         <input
           name="search"
           defaultValue={params.search}
-          className="rounded border px-3 py-2 text-sm"
+          className="rounded border border-zinc-300 px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-500"
           placeholder="Search number, title, description"
         />
-        <select name="status" defaultValue={params.status ?? ""} className="rounded border px-3 py-2 text-sm">
+        <select name="status" defaultValue={params.status ?? ""} className="rounded border border-zinc-300 px-3 py-2 text-sm text-zinc-900">
           <option value="">All statuses</option>
           <option value="draft">Draft</option>
           <option value="submitted">Submitted</option>
@@ -59,7 +59,7 @@ export default async function TqsPage({ searchParams }: TqsPageProps) {
         <select
           name="contractId"
           defaultValue={params.contractId ?? ""}
-          className="rounded border px-3 py-2 text-sm"
+          className="rounded border border-zinc-300 px-3 py-2 text-sm text-zinc-900"
         >
           <option value="">All contracts</option>
           {contracts.map((contract) => (
@@ -74,13 +74,13 @@ export default async function TqsPage({ searchParams }: TqsPageProps) {
       </form>
       <div className="overflow-x-auto rounded-lg border bg-white">
         <table className="min-w-full text-sm">
-          <thead className="border-b bg-zinc-50 text-left">
+          <thead className="border-b bg-zinc-100 text-left">
             <tr>
-              <th className="px-3 py-2">TQ Number</th>
-              <th className="px-3 py-2">Title</th>
-              <th className="px-3 py-2">Project</th>
-              <th className="px-3 py-2">Contract</th>
-              <th className="px-3 py-2">Status</th>
+              <th className="px-3 py-2 font-medium text-zinc-800">TQ Number</th>
+              <th className="px-3 py-2 font-medium text-zinc-800">Title</th>
+              <th className="px-3 py-2 font-medium text-zinc-800">Project</th>
+              <th className="px-3 py-2 font-medium text-zinc-800">Contract</th>
+              <th className="px-3 py-2 font-medium text-zinc-800">Status</th>
             </tr>
           </thead>
           <tbody>
@@ -94,9 +94,9 @@ export default async function TqsPage({ searchParams }: TqsPageProps) {
                       {item.number}
                     </Link>
                   </td>
-                  <td className="px-3 py-2">{item.title}</td>
-                  <td className="px-3 py-2">{project?.name}</td>
-                  <td className="px-3 py-2">{contract?.code}</td>
+                  <td className="px-3 py-2 text-zinc-800">{item.title}</td>
+                  <td className="px-3 py-2 text-zinc-800">{project?.name}</td>
+                  <td className="px-3 py-2 text-zinc-800">{contract?.code}</td>
                   <td className="px-3 py-2">
                     <TqStatusBadge status={item.status} />
                   </td>

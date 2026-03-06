@@ -14,12 +14,12 @@ export default async function NewTqPage() {
     redirect("/login");
   }
 
-  const availableContracts = getContractsForUser(profile);
+  const availableContracts = await getContractsForUser(profile);
 
   return (
     <AppShell user={profile}>
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Create Technical Query</h1>
+        <h1 className="text-2xl font-semibold text-zinc-900">Create Technical Query</h1>
         <Link href="/tqs" className="text-sm text-blue-700 hover:underline">
           Back to list
         </Link>

@@ -24,18 +24,18 @@ export default async function ContractAccessPage({ params }: ContractAccessPageP
     notFound();
   }
 
-  if (!canManageContractAccess(profile) || !canUserAccessContract(profile, id)) {
+  if (!canManageContractAccess(profile) || !(await canUserAccessContract(profile, id))) {
     notFound();
   }
 
-  const companies = listCompanies();
-  const accessRows = listContractAccess(id);
+  const companies = await listCompanies();
+  const accessRows = await listContractAccess(id);
 
   return (
     <AppShell user={profile}>
       <div className="mb-4">
-        <h1 className="text-2xl font-semibold">Manage Contract Access</h1>
-        <p className="text-sm text-zinc-600">
+        <h1 className="text-2xl font-semibold text-zinc-900">Manage Contract Access</h1>
+        <p className="text-sm text-zinc-700">
           {contract.code} - {contract.title}
         </p>
       </div>

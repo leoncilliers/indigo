@@ -54,8 +54,14 @@ Optional for email notifications:
 
 ## Database and Security
 
-Schema and policies are in `supabase/migrations/20260305212000_init_tq.sql`.
+Schema and policies are in `supabase/migrations/`:
+- `20260305212000_init_tq.sql` – main schema
+- `20260305220000_profile_on_signup.sql` – auto-create profile when user signs up
+- `20260305220001_bootstrap_admin.sql` – helper to promote first user to admin
+
 Seed records are in `supabase/seed.sql`.
+
+**After first Supabase signup:** Run `select public.bootstrap_admin('your@email.com');` in the SQL Editor to grant yourself platform_admin and contract access.
 
 Key tables:
 

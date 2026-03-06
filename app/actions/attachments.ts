@@ -6,7 +6,9 @@ import { redirect } from "next/navigation";
 import { canUserAccessContract } from "@/lib/access/contracts";
 import { getCurrentUserProfile } from "@/lib/auth/session";
 import { contracts, tqAttachments, tqs } from "@/lib/mock-data";
+import { fetchTqById } from "@/lib/supabase/data";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/data";
 
 export async function uploadAttachmentAction(formData: FormData): Promise<void> {
   const profile = await getCurrentUserProfile();
@@ -20,12 +22,14 @@ export async function uploadAttachmentAction(formData: FormData): Promise<void> 
     return;
   }
 
-  const tq = tqs.find((item) => item.id === tqId);
+  const tq = isSupabaseConfigured()
+    ? await fetchTqById(tqId)
+    : tqs.find((item) => item.id === tqId) ?? null;
   if (!tq) {
     return;
   }
 
-  if (!canUserAccessContract(profile, tq.contractId)) {
+  if (!(await canUserAccessContract(profile, tq.contractId))) {
     redirect("/tqs");
   }
 

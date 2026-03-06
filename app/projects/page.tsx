@@ -11,16 +11,16 @@ export default async function ProjectsPage() {
     redirect("/login");
   }
 
-  const items = listProjects();
+  const items = await listProjects();
 
   return (
     <AppShell user={profile}>
-      <h1 className="mb-4 text-2xl font-semibold">Projects</h1>
+      <h1 className="mb-4 text-2xl font-semibold text-zinc-900">Projects</h1>
       <div className="grid gap-3">
         {items.map((project) => (
           <article key={project.id} className="rounded-lg border bg-white p-4">
             <h2 className="text-lg font-semibold">{project.name}</h2>
-            <p className="text-sm text-zinc-600">{project.description}</p>
+            <p className="text-sm text-zinc-700">{project.description}</p>
             <div className="mt-3">
               <Link
                 href={`/projects/${project.id}/contracts`}
